@@ -1,10 +1,10 @@
 # sunbol-models
 
-Model files for [Sunbol](https://github.com/WhyInat1/sunbol), the open-source speech engine for Indian languages and English. This repository holds no code. Its purpose is to host model files as **GitHub Release assets** so that a plain `pip install sunbol` can download the Indian-language model with no account and no API key.
+Model files for [Sunbol](https://github.com/WhyInat1/sunbol), the open-source speech engine for Indian languages and English. This repository holds no code. It is the **checksum and provenance record** for the model files Sunbol downloads. The files themselves are hosted on Hugging Face at [`https://huggingface.co/WhyInat1/indic-conformer-600m-onnx`](https://huggingface.co/WhyInat1/indic-conformer-600m-onnx) (a public model repository, MIT, no login), so that a plain `pip install sunbol` can download the Indian-language model with no account and no API key.
 
 Sunbol downloads these files on first use and checks each file's size and SHA-256 against the values pinned in its own `models.json` before using it. A changed or replaced file is refused, never used.
 
-## Release: `indic-conformer-600m-onnx-ff6bbf95`
+## Model: IndicConformer 600M ONNX (`ff6bbf95`)
 
 | | |
 |---|---|
@@ -19,18 +19,18 @@ Sunbol downloads these files on first use and checks each file's size and SHA-25
 
 ### File names
 
-GitHub release asset names cannot contain `/`, so each asset is named by its file name only. Upstream `assets/encoder.onnx` is the asset `encoder.onnx`; upstream `config.json` stays `config.json`. All 373 names are unique. Sunbol puts each file back under its original path when it downloads it.
+`SHA256SUMS` lists each file by its file name only (upstream `assets/encoder.onnx` appears as `encoder.onnx`; `config.json` stays `config.json`). All 373 names are unique. On Hugging Face the files keep their original paths (`assets/...` and `config.json`).
 
 ### Download URL
 
 ```
-https://github.com/WhyInat1/sunbol-models/releases/download/indic-conformer-600m-onnx-ff6bbf95/<file name>
+https://huggingface.co/WhyInat1/indic-conformer-600m-onnx/resolve/main/<original path>
 ```
 
 ### Verifying a download yourself
 
 ```sh
-curl -L -O https://github.com/WhyInat1/sunbol-models/releases/download/indic-conformer-600m-onnx-ff6bbf95/config.json
+curl -L -O https://huggingface.co/WhyInat1/indic-conformer-600m-onnx/resolve/main/config.json
 curl -L -O https://raw.githubusercontent.com/WhyInat1/sunbol-models/main/SHA256SUMS
 grep '  config.json$' SHA256SUMS | sha256sum -c -
 ```
@@ -43,4 +43,4 @@ If you use the model in research, please cite AI4Bharat's IndicConformer work as
 
 ## Reporting a problem
 
-A wrong checksum, a missing asset or a licence question: open an issue on this repository. Security reports for Sunbol itself go through the [Sunbol repository](https://github.com/WhyInat1/sunbol).
+A wrong checksum, a missing file or a licence question: open an issue on this repository. Security reports for Sunbol itself go through the [Sunbol repository](https://github.com/WhyInat1/sunbol).
